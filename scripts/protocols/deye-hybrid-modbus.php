@@ -109,16 +109,17 @@ foreach ($CMD_RETURN as $value) {
 if (isset($CMD_RETURN)) {
     // String 1
     $I1V = (((float) ($RETURN[676])) / 10);
-    $I1A = $RETURN[677];
+    $I1A = (((float) ($RETURN[677])) / 10);
     $I1P = $RETURN[672];
     // String 2
     $I2V = (((float) ($RETURN[678])) / 10);
-    $I2A = $RETURN[679];
+    $I2A = (((float) ($RETURN[679])) / 10);
     $I2P = $RETURN[673];
-    // GenPort
-    $I3V = 230;
-    $I3A = 1;
+    // GenPort L1
     $I3P = $RETURN[667];
+    $I3V = (((float) ($RETURN[661])) / 10);
+    // Calculate current only when voltage is valid
+    $I3A = ($I3V > 0) ? ($I3P / $I3V) : 0;
     // Other strings are not present 
     $I4V = null;
     $I4A = null;
@@ -133,9 +134,9 @@ if (isset($CMD_RETURN)) {
 if ($RET != 'NOK') {
     unset($CMD_RETURN);
     if (!$DEBUG) {
-        $CMD_POOLING = "mbpoll -a 1 -b 9600 -0 -P none $DEV -m $TYPE -1 -c 12 -r 609 2>/dev/null";
+        $CMD_POOLING = "mbpoll -a 1 -b 9600 -0 -P none $DEV -m $TYPE -1 -c 30 -r 598 2>/dev/null";
     } else {
-	$CMD_POOLING = "mbpoll -a 1 -b 9600 -0 -P none $DEV -m $TYPE -1 -c 12 -r 609 >> /tmp/modpoll.err 2>&1";
+	$CMD_POOLING = "mbpoll -a 1 -b 9600 -0 -P none $DEV -m $TYPE -1 -c 30 -r 598 >> /tmp/modpoll.err 2>&1";
     }
     $RetryCounter = 0;
     $CMD_RETVAL = 1;
@@ -170,14 +171,14 @@ if (isset($CMD_RETURN[11])) {
         $G3A = null;
         $G3P = null;
     } else {
-        $G1V = $I1V;
-        $G1A = $I1A;
-        $G1P = $I1P;
-        $G2V = $I2V;
-        $G2A = $I2A;
+        $G1V = (((float) ($RETURN[598])) / 10);
+	$G1A = (((float) ($RETURN[610])) / 100);
+	$G1P = $I1P;
+        $G2V = (((float) ($RETURN[599])) / 10);
+        $G2A = (((float) ($RETURN[611])) / 100);
         $G2P = $I2P;
-        $G3V = $I3V;
-        $G3A = $I3A;
+        $G3V = (((float) ($RETURN[600])) / 10);
+        $G3A = (((float) ($RETURN[612])) / 100);
 	// we do not monitor the GEN port
 	// the GEN port is used for mirco inverter
         //$G3P = $I3P;
