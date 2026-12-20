@@ -85,12 +85,12 @@ if ($SecondsElapsed < $MinSecondsBetweenMeasurements) {
 }
 
 // connect to mi600/deye
-$Connected = @fsockopen($HOST, 80);
+$Connected = @fsockopen($HOST, 80, $errno, $errstr, 5);
 if ($Connected) {
   fclose($Connected);
   // get data from webif
   while (($RetryCounter < $MaxRetryCount) && ($DataOK == 0)) {
-    $Res = exec("curl -s -u ".$USER.":".$PASSWD ." ".$URL." > ".$MI600_DATAFILE);
+    $Res = exec("curl -s --connect-timeout 3 --max-time 10 -u ".$USER.":".$PASSWD ." ".$URL." > ".$MI600_DATAFILE);
     // decoding the data
     $PNowString = exec("grep 'webdata_now_p =' ".$MI600_DATAFILE."| awk -F '\"' '{print $2}'");
     if ($PNowString) {
