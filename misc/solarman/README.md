@@ -55,7 +55,7 @@ register steps. The state is kept in `data/invtN/errors/solarman_kwht.json`.
 
 ## Files
 
-- `../protocols/solarman.php`: the protocol (maps the items to 123Solar)
+- `scripts/protocols/solarman.php`: the protocol (maps the items to 123Solar)
 - `solarman-lib.php`: reads items of a definition (`solarman_read()`)
 - `solarman-v5.php`: Solarman V5 TCP client (Modbus function 3/4)
 - `inverter_definitions/`: register maps from ha-solarman

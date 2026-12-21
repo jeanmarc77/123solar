@@ -9,7 +9,7 @@
 123Solar relies on communication(s) application(s) which are not included in this package.
 As 123Solar is running on top of a webserver, you must grant the access to your communication(s) application(s) as well as your communication port(s) to the 'http' user.
 Json, Calendar and Curl extensions have to be enable in php. Your webserver must allow HTTP authentication.
-The solarman protocol also needs the php yaml extension (Debian: php-yaml), see scripts/solarman/README.md
+The solarman protocol also needs the php yaml extension (Debian: php-yaml), see misc/solarman/README.md
   
 # Warning
 Do not open inverter enclosure when under load. High-voltage can cause death or serious injuries !
@@ -33,4 +33,4 @@ Highcharts, the javascript charting library is free for non-commercial use only.
 
 Small-n-flat icons CC0 1.0 Universal (http://paomedia.github.io/small-n-flat/)
 
-Inverter definitions in scripts/solarman/inverter_definitions are taken from ha-solarman, MIT license (https://github.com/davidrapan/ha-solarman)
+Inverter definitions in misc/solarman/inverter_definitions are taken from ha-solarman, MIT license (https://github.com/davidrapan/ha-solarman)

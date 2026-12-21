@@ -1,7 +1,8 @@
 <?php
 // (co)authored by ai
 // 123solar protocol: inverter with Solarman V5 data logger (e.g. Deye microinverter)
-// Register map: ha-solarman inverter definitions in ../solarman/inverter_definitions/
+// Register map: ha-solarman inverter definitions in misc/solarman/inverter_definitions/
+// Library and definitions: misc/solarman/ (see misc/solarman/README.md)
 //
 // Admin -> Inverter(s) configuration:
 //   'RS485 | IP adress':      <host or IP of the logger>, e.g. 192.168.1.50
@@ -12,7 +13,7 @@
 // needs php-yaml
 
 if (!defined('checkaccess')) {die('Direct access not permitted');}
-require_once __DIR__ . '/../solarman/solarman-lib.php';
+require_once __DIR__ . '/../../misc/solarman/solarman-lib.php';
 
 $CMD_RETURN = ''; // always initialize
 $HOST = trim((string)${'ADR'.$invt_num});
