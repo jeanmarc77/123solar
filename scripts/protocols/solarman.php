@@ -54,6 +54,9 @@ try {
     }
     if ($SOLARMAN_PV > 0 && $G1P !== null) $EFF = round($G1P / $SOLARMAN_PV * 100, 1);
 
+    // after power-up the inverter reports zeros for a few samples: not a valid dataset
+    if (!($KWHT > 0)) $KWHT = null;
+
     // KWHT: the register has 0.1 kWh resolution; between its steps add the
     // integrated grid power (max 0.099 kWh), resync when the register steps
     if ($KWHT !== null && $G1P !== null) {
@@ -73,7 +76,7 @@ try {
         $KWHT = round($SOLARMAN_ST['base'] + $SOLARMAN_ST['extra'], 6);
     }
 
-    if ($G1V !== null && $G1P !== null && $KWHT !== null) $RET = 'OK';
+    if ($G1V > 0 && $G1P !== null && $KWHT !== null) $RET = 'OK';
 } catch (Throwable $SOLARMAN_E) {
     if ($DEBUG) {
         file_put_contents("$INVTDIR/errors/solarman.log",
