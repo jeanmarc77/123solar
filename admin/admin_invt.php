@@ -79,7 +79,8 @@ $adresslist = array(
 	'piko',
 	'solarlog',
 	'abbuno',
-	'sma-speedwire'
+	'sma-speedwire',
+	'solarman'
 );
 
 if ($NUMINV > 1) { //multi
