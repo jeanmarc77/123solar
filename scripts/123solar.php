@@ -357,8 +357,10 @@ while (true) { // To infinity ... and beyond!
 				if ($contalines == 14) { // Wait 60 min after startup to make sure the inverter is fully awake
 					$output = array();
 					$info   = '';
+					$CMD_INFO = null; // else the commands of the previous inverter would remain
+					$CMD_SYNC = null;
 					include 'protocols/' . ${'PROTOCOL' . $invt_num} . '_startup.php';
-					if (isset($CMD_INFO)) {
+					if (!empty($CMD_INFO)) { // exec('') is a fatal error since PHP 8
 						exec($CMD_INFO, $output); // Info file
 						$info = implode(PHP_EOL, $output);
 					} else {
@@ -367,7 +369,7 @@ while (true) { // To infinity ... and beyond!
 					if (trim($info) == true) {
 						file_put_contents($INVTDIR . '/infos/infos.txt', $info);
 					}
-					if (${'SYNC' . $invt_num} && isset($CMD_SYNC)) {
+					if (${'SYNC' . $invt_num} && !empty($CMD_SYNC)) {
 						exec($CMD_SYNC); //Sync inverter time
 						logevents($invt_num, "#$invt_num $now\tSync. inverter time\n\n");
 					}
