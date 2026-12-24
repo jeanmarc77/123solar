@@ -222,6 +222,15 @@ if (!$error) {
 		$command = exec("kill -9 $pid > /dev/null 2>&1 &");
 		unlink("$CURDIR/scripts/123solar.pid");
 	}
+	if (file_exists("$CURDIR/scripts/123solar.svc")) { // Run as a service
+		// If stopped from the admin, it is waiting in the directory about to be removed
+		$pid     = (int) file_get_contents("$CURDIR/scripts/123solar.svc");
+		$args    = exec("ps -p $pid -o args=");
+		if (strpos($args, '123solar.php') !== false) { // not a reused pid
+			$command = exec("kill -9 $pid > /dev/null 2>&1 &");
+		}
+		copy("$CURDIR/scripts/123solar.svc", "$SRVDIR/_INSTALL/123solar/scripts/123solar.svc");
+	}
 }
 
 if (!$error) { // Renaming

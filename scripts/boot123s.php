@@ -23,6 +23,12 @@ if (file_exists('123solar.pid')) {
 	unlink('123solar.pid');
 }
 
+foreach (array('123solar.svc', '../data/123solar.stop') as $file) { // not run as a service
+	if (file_exists($file)) {
+		unlink($file);
+	}
+}
+
 if ($DEBUG) {
 	$command = 'php 123solar.php' . ' >> ../data/123solar.err 2>&1 & echo $!; ';
 	$pid     = exec($command);

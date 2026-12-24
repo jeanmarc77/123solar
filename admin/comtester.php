@@ -104,6 +104,9 @@ echo '></div>
 if ($bntsubmit == 'Test communication') {
 	if (file_exists('../scripts/123solar.pid')) {
 		$pid     = (int) file_get_contents('../scripts/123solar.pid');
+		if (file_exists('../scripts/123solar.svc')) {
+			touch('../data/123solar.stop'); // or the service would be restarted
+		}
 		$command = exec("kill -9 $pid > /dev/null 2>&1 &");
 		unlink('../scripts/123solar.pid');
 		usleep(500000);
