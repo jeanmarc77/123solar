@@ -75,7 +75,7 @@ if (!empty($_POST['PORTx']) && is_string($_POST['PORTx'])) {
 if (!empty($_POST['PROTOCOLx']) && is_string($_POST['PROTOCOLx']) && in_array($_POST['PROTOCOLx'], $whiteprotocols, true)) {
 	$PROTOCOLx = $_POST['PROTOCOLx'];
 } else {
-	$PROTOCOLx = 'aurora';
+	$PROTOCOLx = null;
 }
 if (!empty($_POST['ADRx']) && is_string($_POST['ADRx'])) {
 	$ADRx = htmlspecialchars($_POST['ADRx'], ENT_QUOTES, 'UTF-8');
@@ -310,7 +310,16 @@ function testemail($adress) {
 
 $Err = false;
 
-if ($bntsubmit == 'Test mail') {
+if (is_null($PROTOCOLx)) { // Don't replace it silently by another one
+	echo "
+<br><div align=center><font color='#8B0000'><b>Unknown protocol, configuration not saved !</b></font><br>
+<br>There is no such file in scripts/protocols/
+<br>&nbsp;
+<br>&nbsp;
+<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+</div>
+";
+} elseif ($bntsubmit == 'Test mail') {
 	if (!testemail($EMAILx) || empty($EMAILx)) {
 		echo 'EMAIL is not correct<br>';
 	} else {

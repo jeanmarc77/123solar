@@ -59,5 +59,5 @@ register steps. The state is kept in `data/invtN/errors/solarman_kwht.json`.
 - `solarman-lib.php`: reads items of a definition (`solarman_read()`)
 - `solarman-v5.php`: Solarman V5 TCP client (Modbus function 3/4)
 - `inverter_definitions/`: register maps from ha-solarman
-- `admin/admin_invt.php` (`$adresslist`) and `admin/whitelistprotocols.php`
-  list `solarman`, so the address field is enabled and the protocol can be saved
+- `admin/admin_invt.php` (`$adresslist`) lists `solarman`, so the address field
+  is enabled

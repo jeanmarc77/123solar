@@ -1,4 +1,4 @@
-You'll need to whitelist your protocol into admin/whitelistprotocols.php array.
+The admin lists any protocol found in this directory, there is nothing to declare elsewhere.
 
 yourprotocol.php (This script is called as much as possible)
 ════════════════
