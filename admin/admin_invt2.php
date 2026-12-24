@@ -8,6 +8,7 @@
 
 include 'secure.php';
 include 'whitelistprotocols.php';
+include 'checkcom.php';
 include '../scripts/version.php';
 ?>
 <!DOCTYPE html>
@@ -68,7 +69,7 @@ if (!empty($_POST['SRx']) && is_string($_POST['SRx'])) {
 }
 
 if (!empty($_POST['PORTx']) && is_string($_POST['PORTx'])) {
-	$PORTx = escapeshellarg($_POST['PORTx'], ENT_QUOTES, 'UTF-8');
+	$PORTx = $_POST['PORTx'];
 } else {
 	$PORTx = '/dev/ttyUSB0';
 }
@@ -78,12 +79,12 @@ if (!empty($_POST['PROTOCOLx']) && is_string($_POST['PROTOCOLx']) && in_array($_
 	$PROTOCOLx = 'aurora';
 }
 if (!empty($_POST['ADRx']) && is_string($_POST['ADRx'])) {
-	$ADRx = htmlspecialchars($_POST['ADRx'], ENT_QUOTES, 'UTF-8');
+	$ADRx = $_POST['ADRx'];
 } else {
 	$ADRx = 0;
 }
 if (!empty($_POST['COMOPTIONx']) && is_string($_POST['COMOPTIONx'])) {
-	$COMOPTIONx = escapeshellarg($_POST['COMOPTIONx'], ENT_QUOTES, 'UTF-8');
+	$COMOPTIONx = $_POST['COMOPTIONx'];
 } else {
 	$COMOPTIONx = '';
 }
@@ -391,6 +392,15 @@ if ($bntsubmit == 'Test mail') {
       <br>&nbsp;
       <INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'></div>";
 	}
+} elseif (!checkcom($PORTx) || !checkcom($ADRx) || !checkcom($COMOPTIONx)) {
+	echo "
+<br><div align=center><font color='#8B0000'><b>Port, address or communication options not accepted, configuration not saved !</b></font><br>
+<br>These characters can't be used : | &amp; ; &lt; &gt; ( ) \$ ` \\ \" '
+<br>&nbsp;
+<br>&nbsp;
+<INPUT TYPE='button' onClick=\"location.href='admin_invt.php?invt_num=$invt_numx'\" value='Back'>
+</div>
+";
 } elseif ($bntsubmit == 'Test communication') {
 	if (file_exists('../scripts/123solar.pid')) {
 		$pid     = (int) file_get_contents('../scripts/123solar.pid');
