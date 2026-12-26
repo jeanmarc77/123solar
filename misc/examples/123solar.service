@@ -8,9 +8,8 @@ StartLimitBurst=5
 [Service]
 Type=simple
 WorkingDirectory=/srv/http/123solar/scripts/
-ExecStart=/usr/bin/php 123solar.php
-# force PIDFILE see 'man systemd.service'
-ExecStartPost=/bin/sh -c 'systemctl show -p MainPID --value 123solar.service > /srv/http/123solar/scripts/123solar.pid'
+# --service: follow the start/stop button of the admin, write scripts/123solar.pid
+ExecStart=/usr/bin/php 123solar.php --service
 ExecStopPost=/usr/bin/rm -f /srv/http/123solar/scripts/123solar.pid
 User=http
 Group=http

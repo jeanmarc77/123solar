@@ -6,7 +6,35 @@
  */
 
 
+// Only one instance. The system releases the lock when the process ends,
+// 'e' keeps the com. apps and daemons from inheriting it
+$lock = fopen(__FILE__, 're');
+if (!flock($lock, LOCK_EX | LOCK_NB, $locked) && $locked) {
+	die("Abording. 123Solar is already running.\n");
+}
+// With --service, a supervisor (systemd, ..) restarts this process whenever it ends.
+// So the admin can't just kill it: it also creates data/123solar.stop, and we wait here
+$SERVICE = isset($argv) && in_array('--service', $argv);
+if ($SERVICE) {
+	file_put_contents('123solar.svc', getmypid()); // let the admin and the updater know
+	while (file_exists('../data/123solar.stop')) {
+		usleep(250000);
+		clearstatcache();
+	}
+	file_put_contents('123solar.pid', getmypid());
+}
+
 include 'loadcfg.php';
+if ($SERVICE) {
+	$now = date($DATEFORMAT . ' H:i:s');
+	for ($i = 1; $i <= $NUMINV; $i++) {
+		$stringData = "#* $now\tStarting 123Solar as a service (" . getmypid() . ")\n\n";
+		if (${'SKIPMONITORING' . $i}) {
+			$stringData .= "#$i $now\tInverter down for maintenance\n\n";
+		}
+		logevents($i, $stringData);
+	}
+}
 while (true) { // To infinity ... and beyond!
 	for ($invt_num = 1; $invt_num <= $NUMINV; $invt_num++) { //Multi inverters pooling
 		///// Main memory

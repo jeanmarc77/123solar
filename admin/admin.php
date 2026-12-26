@@ -126,9 +126,16 @@ if (file_exists('../scripts/123solar.pid')) {
 	$PID = null;
 }
 
+$SERVICE  = file_exists('../scripts/123solar.svc'); // 123solar.php --service
+$stopfile = '../data/123solar.stop';
+
 if ($startstop == 'start' || $startstop == 'stop') {
 	$now = date($DATEFORMAT . ' H:i:s');
-	if ($startstop == 'start' && is_null($PID)) {
+	if ($startstop == 'start' && is_null($PID) && $SERVICE) { // it is waiting, or about to be restarted
+		if (file_exists($stopfile)) {
+			unlink($stopfile);
+		}
+	} elseif ($startstop == 'start' && is_null($PID)) {
 		if ($DEBUG) {
 			$myFile     = '../data/123solar.err';
 			$command    = 'php ../scripts/123solar.php' . ' >> ../data/123solar.err 2>&1 & echo $!; ';
@@ -160,6 +167,9 @@ if ($startstop == 'start' || $startstop == 'stop') {
 	}
 	if ($startstop == 'stop') {
 		if (!is_null($PID)) {
+			if ($SERVICE) {
+				touch($stopfile); // before the kill, as it will be restarted
+			}
 			$command = exec("kill $PID > /dev/null 2>&1 &");
 			unlink('../scripts/123solar.pid');
 			if ($DEBUG) {
@@ -200,6 +210,9 @@ if ($startstop != 'start' && $startstop != 'stop') {
 	if (is_null($PID)) {
 		echo "<input type='image' src='../images/off.png' value='' width=121 height=57>
 		<input type='hidden' name='startstop' value='start'>";
+		if ($SERVICE && !file_exists($stopfile)) {
+			echo "<br>Waiting for the service manager to start 123Solar. If you don't run it as a service anymore, delete scripts/123solar.svc";
+		}
 	} else {
 		echo "<input type='image' src='../images/on.png' value='' title='123s run as pid $PID since $PIDd' width=121 height=57 onclick=\"if(!confirm('Stop 123Solar ?')){return false;}\">
 		<input type='hidden' name='startstop' value='stop'>";
