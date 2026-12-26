@@ -21,6 +21,7 @@
 <?php
 include 'secure.php';
 include 'whitelistprotocols.php';
+include 'checkcom.php';
 date_default_timezone_set($DTZ);
 
 if (!empty($_POST['invtnum']) && is_numeric($_POST['invtnum'])) {
@@ -31,27 +32,27 @@ if (!empty($_POST['invtnum']) && is_numeric($_POST['invtnum'])) {
 include "../config/config_invt$invtnum.php";
 
 if (!empty($_POST['PROTOCOLx']) && is_string($_POST['PROTOCOLx']) && in_array($_POST['PROTOCOLx'], $whiteprotocols, true)) {
-	$PROTOCOLx = escapeshellcmd($_POST['PROTOCOLx'], ENT_QUOTES, 'UTF-8');
+	$PROTOCOLx = $_POST['PROTOCOLx'];
 } else {
 	$PROTOCOLx = ${'PROTOCOL'.$invtnum};
 }
-if (!empty($_POST['PHASEx']) && is_string($_POST['PHASEx'])) {
-	$PHASEx = escapeshellcmd($_POST['PHASEx'], ENT_QUOTES, 'UTF-8');
+if (!empty($_POST['PHASEx']) && in_array($_POST['PHASEx'], array('true', 'false'), true)) {
+	$PHASEx = $_POST['PHASEx'];
 } else {
 	$PHASEx = "${'PHASE'.$invtnum}";
 }
 if (!empty($_POST['PORTx']) && is_string($_POST['PORTx'])) {
-	$PORTx = escapeshellarg($_POST['PORTx'], ENT_QUOTES, 'UTF-8');
+	$PORTx = $_POST['PORTx'];
 } else {
 	$PORTx =  ${'PORT'.$invtnum};
 }
 if (!empty($_POST['COMOPTIONx']) && is_string($_POST['COMOPTIONx'])) {
-	$COMOPTIONx = escapeshellarg($_POST['COMOPTIONx'], ENT_QUOTES, 'UTF-8');
+	$COMOPTIONx = $_POST['COMOPTIONx'];
 } else {
 	$COMOPTIONx =  ${'COMOPTION'.$invtnum};
 }
 if (!empty($_POST['ADRx']) && is_string($_POST['ADRx'])) {
-	$ADRx = escapeshellcmd($_POST['ADRx'], ENT_QUOTES, 'UTF-8');
+	$ADRx = $_POST['ADRx'];
 } else {
 	$ADRx =  ${'ADR'.$invtnum};
 }
@@ -59,6 +60,14 @@ if (!empty($_POST['bntsubmit'])) {
 	$bntsubmit = $_POST['bntsubmit'];
 } else {
 	$bntsubmit = null;
+}
+if (!checkcom($PORTx) || !checkcom($ADRx) || !checkcom($COMOPTIONx)) {
+	echo "<br><div align=center><font color='#8B0000'><b>Port, address or communication options not accepted !</b></font><br>
+<br>These characters can't be used : | &amp; ; &lt; &gt; ( ) \$ ` \\ \" '<br></div>";
+	$PORTx      = ${'PORT'.$invtnum};
+	$ADRx       = ${'ADR'.$invtnum};
+	$COMOPTIONx = ${'COMOPTION'.$invtnum};
+	$bntsubmit  = null;
 }
 
 echo "<br>
